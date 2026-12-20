@@ -1,0 +1,6 @@
+disc/
+extract/
+work/
+build/
+.venv/
+__pycache__/

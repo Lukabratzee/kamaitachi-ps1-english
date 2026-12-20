@@ -1,3 +1,18 @@
+# Kamaitachi no Yoru: PS1 English port (fork)
+
+This is a fork of **[ButThouMust/kamaitachi-sfc-english](https://github.com/ButThouMust/kamaitachi-sfc-english)**, the
+English fan translation of the Super Famicom version. **The translation is ButThouMust's work.** This fork only adds
+[`ps1/`](ps1/): tools and notes for putting that translation into the PlayStation version,
+*Sound Novel Evolution 2: Kamaitachi no Yoru Tokubetsu Hen* (SLPS-01794), and translating the parts that exist only on PS1.
+
+- **Status: work in progress, no playable PS1 patch yet.** See [`ps1/README.md`](ps1/README.md).
+- **Where the PS1 text is on the disc and how to replace it:** [`ps1/docs/WRITEUP.md`](ps1/docs/WRITEUP.md).
+- Everything outside `ps1/` is ButThouMust's original SFC project, unchanged. For the SFC patch, use
+  [their releases](https://github.com/ButThouMust/kamaitachi-sfc-english/releases).
+- Licence: GPL-3.0, the same as the original.
+
+---
+
 # kamaitachi-sfc-english
 ![](/repo%20images/title%20screen%20screenshot.png)
 ![](/repo%20images/file%20select%20screen%20translated.png)
