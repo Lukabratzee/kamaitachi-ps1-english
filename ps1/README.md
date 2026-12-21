@@ -6,7 +6,7 @@ This puts **ButThouMust's English translation of the Super Famicom version** int
 The translation is theirs; this project only does the PS1 hacking, plus the parts that exist only on PS1.
 
 > **Status: work in progress, no playable patch yet.** The script has been found, decompressed and extracted,
-> the disc rebuild works, and 89% of the PS1 script has been matched to the SFC English. The next step is a change
+> the rebuilt disc boots and draws text from our data, and 89% of the PS1 script has been matched to the SFC English. The next step is a change
 > to the game's text routine so English can be stored one byte per letter (see [docs/WRITEUP.md](docs/WRITEUP.md#7-whats-next)).
 
 ## Credits

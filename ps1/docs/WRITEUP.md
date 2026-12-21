@@ -61,8 +61,12 @@ codes are single ASCII letters or pairs inside the text:
 
 Non-text bytes between the strings are commands (images, sound, choices, jumps). Their meanings are not mapped yet.
 The extractor (`tools/sce.py`) treats a `00`-delimited span as text if it decodes as Shift-JIS, contains at least two
-double-byte characters, and its single bytes are printable ASCII. On this disc that finds **11,499 lines, 195,862
-Japanese characters**.
+double-byte characters, and has no control bytes or half-width katakana. On this disc that finds **14,050 lines, 230,343
+Japanese characters**. A scan for Japanese outside those spans finds only binary data that happens to decode as kanji,
+plus 4 lines that cross a record boundary (the next record starts partway through the line: parts 23/109, 24/98,
+27/94, 29/43). The tools leave those 4 alone, so they stay Japanese for now.
+
+Choices are text too: a choice line is `17 00 <text> 00` (the `A`/`B` label is drawn by the game).
 
 Each line has an ID: **part, record, index** (the index-th text span in that record). These are the first three
 columns of `translation/script.tsv`, and the test disc (`build.py test`) shows each line as its ID, e.g.
@@ -86,9 +90,9 @@ segments (SFC `<TOORU 1B>` / `<MARI 1C>` become `{n1}` / `{n2}`); `tools/match.p
 and locates each PS1 line in the SFC script, searching just after the previous match first (so short and repeated lines
 land correctly), then anywhere.
 
-Result: **89.0% of the PS1 Japanese (by character) has SFC English.** In `translation/script.tsv` the `src` column says
+Result: **89.1% of the PS1 Japanese (by character) has SFC English.** In `translation/script.tsv` the `src` column says
 `sfc` (English from the SFC script), `sfc-cont` (`-`: the line above already carries this text; only the end codes
-are kept) or `none` (no English yet: 1,883 lines, mostly parts 34–36 and 22).
+are kept) or `none` (no English yet: 2,124 lines, mostly parts 34–36 and 22).
 
 A PS1 line and an SFC English block don't always split at the same place, so one PS1 line may get the English of two
 SFC blocks, or a few consecutive PS1 lines may share one. That's fine for a first pass but needs a read-through.
@@ -102,8 +106,8 @@ Gate: `build.py ... same` (no text changes) gives an image whose SCE.PAC re-extr
 original, with plain parts byte-identical.
 
 ## 7. What's next
-1. **Boot the ID test disc** (`build.py test`) to confirm the game loads an uncompressed, relocated `SCE.PAC` and to
-   learn which IDs appear first. Not done yet.
+1. **Play deeper into the ID test disc** to check a part that was compressed on the original disc (only the attract
+   demo, part 33, has been seen so far).
 2. **One byte per letter.** In this script a single ASCII byte is a control code, so English can only be stored
    today as full-width letters (2 bytes each). That roughly doubles parts and pushes five of them past 64 KiB, the limit
    of their u16 record offsets. With 1-byte English, parts grow 10–15%, but parts 2, 9 and 30 are still right at the
@@ -118,4 +122,9 @@ original, with plain parts byte-identical.
 ## 8. Verification log
 - 2026-12-20: dump CRC checked; disc extracted; SCE.PAC index and part layout decoded; all 11 compressed parts
   decompressed with the game's routine (sizes match their headers); 11,499 lines extracted; matching gives 89.0%;
-  `same` build verified as above; ID test disc built (not yet booted: the emulator check needs someone at the machine).
+  `same` build verified as above; ID test disc built.
+- 2026-12-21: ID test disc booted in DuckStation: intro movies, title screen, then the attract demo shows our IDs
+  (`P33R000S0`, `P33R007S0`), so the relocated, uncompressed SCE.PAC loads and its text is what the game draws. The same
+  run showed a choice still in Japanese, which exposed an extractor bug (lines containing … were skipped); fixed, giving
+  14,050 lines instead of 11,499. Not yet tested: starting a new game (automated pad input was blocked because the
+  terminal app lacks macOS Accessibility permission).

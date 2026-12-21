@@ -44,7 +44,7 @@ def is_text(b):
         s = b.decode('cp932')
     except UnicodeDecodeError:
         return False
-    if any(ord(c) < 0x20 or 0x7f <= ord(c) < 0x3000 for c in s):  # control bytes / half-width katakana
+    if any(ord(c) < 0x20 or ord(c) == 0x7f or '\uff61' <= c <= '\uff9f' for c in s):  # control / half-width kana
         return False
     return sum(ord(c) >= 0x3000 for c in s) >= 2
 
@@ -89,6 +89,7 @@ def _selftest():
     rec = b'\x15\x08\x00' + 'ぼくは行った。'.encode('cp932') + b'rp\x00\x01\x00\x29\x00'
     assert [(o, b.decode('cp932')) for o, b in strings(rec)] == [(3, 'ぼくは行った。rp')]
     assert not is_text(b'\x29\x05\x0a') and not is_text('あ'.encode('cp932'))
+    assert is_text('「きれいだo」rP……外国'.encode('cp932'))  # … is U+2026: punctuation outside the CJK block
 
 
 if __name__ == '__main__':
