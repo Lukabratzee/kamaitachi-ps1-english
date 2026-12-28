@@ -32,7 +32,7 @@ build/<name>.xdelta`, update [RELEASE-NOTES.md](RELEASE-NOTES.md) with the check
 
 ## What to check by hand
 - Stop in the middle of a story, load it again, and use the scene map (triangle) to go back and choose differently.
-- Name the killer yourself. Six letters is all the field holds: type "Mikimo" for Mikimoto.
+- Name the killer yourself. Six letters is all the field holds: type "Kobaya" for Kobayashi.
 - The hidden page: read down the first letters, press SELECT.
 - The bonus scenario, reached as a player.
 - Taste: does the condensed font read well on your screen?

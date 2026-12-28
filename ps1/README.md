@@ -30,7 +30,7 @@ Also in the game, in English: Guide > Controls.
 | R1 / R2 | darken the screen / hide the text |
 | D-pad | cursor |
 
-Naming the killer: the field holds six letters, so type the first six ("Mikimo" for Mikimoto). Capitals don't matter.
+Naming the killer: the field holds six letters, so type the first six ("Kobaya" for Kobayashi). Capitals don't matter.
 
 ## Where the text is (short version)
 All story text is in one file on the disc, **`SCE.PAC`**: 42 parts, 11 of them compressed. The text inside is ordinary

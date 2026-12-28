@@ -173,7 +173,7 @@ names on the map sit in the EXE at 0x800680B8, packed with plain LZSS, so no sea
 0x80019D04. The 46 endings are plain text at 0x80067914. `BIN.PAC` parts 3 and 4 are copies that the game never reads.
 
 **Naming the killer.** The game asks three times (opcodes `1D 04`, then `1D 20`, `21` or `22`; part 13, records 33, 0, 44). The field
-holds six letters, so "Mikimo" is right for Mikimoto. Accepted: surname, first name (Jirou and Jiro, Kyouko and Kyoko), some
+holds six letters, so "Kobaya" is right for Kobayashi. Accepted: surname, first name (Jirou and Jiro, Kyouko and Kyoko), some
 descriptions (owner, boss, beard, girls). Edit `SUSPECTS` in `tools/system.py` to add more.
 
 ## 8. Tools for testing

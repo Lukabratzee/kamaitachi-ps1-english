@@ -38,7 +38,7 @@ You need your own copy of the Japanese game, SLPS-01794, as one `.bin` file (MOD
 
 If the patch reports a checksum error, your dump is a different one. Start a new game: saves from the Japanese version don't fit.
 
-**Buttons:** ○ reads on and confirms, × cancels, △ opens the scene map. When you name the killer, six letters are enough ("Mikimo" for Mikimoto).
+**Buttons:** ○ reads on and confirms, × cancels, △ opens the scene map. When you name the killer, six letters are enough ("Kobaya" for Kobayashi).
 
 ## How it was done
 Everything needed to change or improve this is in the repository; no Japanese game data is included. The full description, with every address, is
