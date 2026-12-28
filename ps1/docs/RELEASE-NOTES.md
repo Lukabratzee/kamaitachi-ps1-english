@@ -15,7 +15,7 @@ version has (the detective case, music mode, menus, guide).
 **Still in Japanese:** the voices, including the one scenario that is only sound ("The Slightly Naughty Kamaitachi no Yoru"), and the three trailers in the Trailer menu.
 
 **Known issues:** in the detective case, the fourth choice slightly overlaps a name on the picture. Random play covered a bit over half of the script's scenes in the
-last test, so if you find a mistake, please send a pull request, or a screenshot wherever you found this patch.
+last test, so if you find a mistake, please [open an issue](https://github.com/Lukabratzee/kamaitachi-ps1-english/issues) with a screenshot.
 
 ## How to patch
 You need your own copy of the Japanese game, SLPS-01794, as one `.bin` file (MODE2/2352):
