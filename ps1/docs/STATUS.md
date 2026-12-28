@@ -1,80 +1,59 @@
 # Kamaitachi no Yoru Tokubetsu Hen (PS1, SLPS-01794): status
 
-Updated 21 Dec 2026. Work so far was done on the Mac; **the in-game testing continues on the Windows GPU PC (192.168.1.6)**.
-Read [WRITEUP.md](WRITEUP.md) first: it has the disc layout, the script format and how the tools work.
+Updated 28 Dec 2026. How everything works: [WRITEUP.md](WRITEUP.md).
 
 ## Where we are
-- **Done**
-  - Script found (`SCE.PAC`), all 42 parts readable, including the 11 compressed ones (`tools/ike.py` runs the game's own
-    decompressor in Unicorn).
-  - 14,050 lines extracted; 89.1% of the Japanese matched to ButThouMust's SFC English (`translation/script.tsv`).
-  - Disc rebuild: `SCE.PAC` stored uncompressed, appended at the end of the image and repointed. A no-change build
-    round-trips.
-  - **Boot test passed (Mac, DuckStation):** the rebuilt ID-test disc plays the intro movies and the title. Its attract
-    demo draws our line IDs (`P33R000S0`, ...), so the game loads the relocated, uncompressed `SCE.PAC`.
-- **Not tested yet:** starting a new game and reaching a part that was compressed on the original disc (for example
-  parts 1, 2, 7). On the Mac, pad input couldn't be automated: Claude Code lacks macOS Accessibility permission, so key
-  events are dropped.
-- **Blocking a release:** English only fits once the game can draw **one byte per letter** (see "Next steps" 2).
-  Full-width English (2 bytes per letter) pushes five parts past their 64 KiB limit, and `build.py en` stops with an
-  error.
+**All text and all pictures of the game are in English**: story, choices, bonus scenario, music mode, menus, profiles, guide, memory card
+messages, name entry, scene map, list of endings, controller, suspects, end marks, book covers, title logos, staff credits, opening film.
+Final build: MD5 `960938ee6538d0fbf67f1d047af60e53`, the same from a Mac and from Windows. Released as [ps1-v1.0](https://github.com/Lukabratzee/kamaitachi-ps1-english/releases/tag/ps1-v1.0).
 
-## What you need on the PC
-| what | where |
+Still Japanese, on purpose: the voices (also the scenario "The Slightly Naughty Kamaitachi no Yoru", which is sound only), and the trailers of
+this game, Otogirisou and Machi in the Trailer menu (adverts of 1998). `tools/movie.py` could do the trailers too.
+
+**Builds from before 28 Dec freeze on the main route** (curtain animations, for example after 29/119: 13 positions in parts 7, 26, 27, 29, 30). Don't use them.
+
+| test (28 Dec, headless SwanStation core) | result |
 |---|---|
-| Code, docs, English script | clone the fork: `git clone https://github.com/Lukabratzee/kamaitachi-ps1-english` (PS1 work is in `ps1/`, the SFC English it uses is `script/script dump.txt`). The workbench repo has the same files on branch `kamaitachi` (local commit on the Mac, not pushed). |
-| Disc dump (never commit) | NAS share `ROMS`: `GameBackups\Games\PS1\PSX_ISO_JP\Sound Novel Evolution 2 - Kamaitachi no Yoru Tokubetsu Hen (Japan).zip` (CRC32 of the .bin: `0ca59b07`) |
-| Python | 3.12 is installed on the PC; add `pip install unicorn` |
-| Emulator | DuckStation (install if missing). Drive it with the PlayStation Visual Lab helpers: `C:\Users\Luke\Documents\playstation-visual-lab\tools\emulator-capture\` (`win.ps1`: `Get-Wins`, `Focus-Win`, `Send-Key`, `Snap-Win`), run from a Claude Code session on the PC desktop, as for Boku 3. |
+| **the real DuckStation** 0.1-9384 on a Windows PC (`../common/psx/duckstation_win.py`): opening film, title, guide, new game to the arrival at the lodge, body, naming the killer, scene map, ending with credits, bonus case, saving, loading | all in English, nothing cut off |
+| final build, sweep STEP 16, OFFSET 9 | 170 scenes, no freeze, nothing past the edge |
+| every accepted killer's name typed at all three stages (`tools/test_names.py`) | 126 / 126 right |
+| save after an ending, restart the console, load the book, change names (`tools/test_save.py`) | works |
+| random play from scenes across all story parts (`tools/sweep.py`, STEP 8, OFFSET 3) | 362 scenes, 2,672 of 3,222 records reached: no freeze, nothing past the edge. One harmless report, 27/19, comes from starting mid-scene; reached normally the page fits |
+| reading like a player (`tools/play.py`): six routes from the start to the body, one to the Osaka ending, the bonus case to its end, stretches of parts 3, 9, 13, 19, 26, 28, 29 | no freeze; what was found is fixed |
+| end marks and book covers, seen in the game | right, on all three books |
+| the ghost calls "Mari" (3/72, 20/2) | the clip with her name loads for the default name only, like the Japanese game |
+| scene map: names, Move, Options, Save; list of endings (unlocked by hand) | English, nothing cut off |
+| `same` build against the original script | identical |
+| Japanese left in the story | none (developers' test menus in 27/164 and 32 stay) |
 
-## Resume
-```bat
-cd /d C:\Users\Luke\Documents
-git clone https://github.com/Lukabratzee/kamaitachi-ps1-english
-cd kamaitachi-ps1-english\ps1
-mkdir disc
-rem copy the .zip from the NAS into disc\ and unzip it there
-python -m venv .venv && .venv\Scripts\pip install unicorn
-.venv\Scripts\python tools\iso_extract.py "disc\Sound Novel Evolution 2 - Kamaitachi no Yoru Tokubetsu Hen (Japan).bin" extract
-.venv\Scripts\python tools\sce.py extract\SCE.PAC extract\SLPS_017.94 work\sce_ja.tsv
-.venv\Scripts\python tools\build.py "disc\Sound Novel Evolution 2 - Kamaitachi no Yoru Tokubetsu Hen (Japan).bin" build\kmt_test.bin test
+## Left to do
+Nothing for v1.0. For a new version: rebuild, run the tests above, make the patch with `python3 ../common/psx/make_patch.py disc/<dump>.bin build/kmt_en.bin
+build/<name>.xdelta`, update [RELEASE-NOTES.md](RELEASE-NOTES.md) with the checksums it prints.
+
+## What to check by hand
+- Stop in the middle of a story, load it again, and use the scene map (triangle) to go back and choose differently.
+- Name the killer yourself. Six letters is all the field holds: type "Mikimo" for Mikimoto.
+- The hidden page: read down the first letters, press SELECT.
+- The bonus scenario, reached as a player.
+- Taste: does the condensed font read well on your screen?
+
+## Build
 ```
-Then write `build\kmt_test.cue`:
+python3 -m venv .venv && .venv/bin/pip install unicorn capstone pillow
+mkdir -p disc work build                                  # put the dump (CRC32 0ca59b07) in disc/
+.venv/bin/python tools/iso_extract.py disc/<dump>.bin extract
+.venv/bin/python tools/build.py disc/<dump>.bin build/kmt_en.bin en translation/script.tsv
 ```
-FILE "kmt_test.bin" BINARY
+and `build/kmt_en.cue`:
+```
+FILE "kmt_en.bin" BINARY
   TRACK 01 MODE2/2352
     INDEX 01 00:00:00
 ```
-(`work\` and `build\` must exist: `mkdir work build`.)
-
-## Driving the game (what we learned on the Mac)
-- Boot: intro movies (Chunsoft logo, prologue footage) last ~60 s and don't seem to skip with Start; fast-forward or
-  wait. Then the title: はじめる (start) / 説明 (instructions) / 特報！ (news). Left idle on the title, it goes into the
-  attract demo after ~30 s, which is where the IDs were seen.
-- **Which button confirms on the title is still unknown** (no input got through on the Mac). Try ○ first, then ×, then
-  Start.
-- New game probably asks for names (name entry for n1/n2) and a memory card. Save a state as soon as you reach the
-  first line of the story.
-- Default DuckStation keyboard pad on the Mac: Start = Enter, ○ = L, × = K, △ = I, □ = J, arrows. Check the PC's bindings.
-
-## Next steps, in order
-1. **Finish the boot test on the PC.** Start a new game on `kmt_test.bin`, play until text shows, and note the IDs on
-   screen. Confirm that a part that was compressed on the disc (1, 2, 7, 9, 10, 23, 24, 27–30) also shows IDs. Note how
-   many full-width characters fit on a line and how lines wrap.
-2. **1-byte English (the main job).** Find the text routine in `SLPS_017.94` (or a BIN.PAC overlay): it reads a byte,
-   treats `0x81–0x9F`/`0xE0–0xFC` as a Shift-JIS lead byte and anything else as a control code (rp, pg, n1, @, o, L, P,
-   k). Plan: move the control codes behind an escape byte (or into an unused range) and make printable ASCII draw from
-   a narrow Latin font, ideally variable width, with word wrap. Method: in DuckStation's debugger, set a read breakpoint
-   on a known line in RAM while it prints, or search the disassembly (`work/exe.asm` from capstone) for compares against
-   `'r'`, `'p'`, `'n'`, `'@'`. Then `build.py` writes plain ASCII instead of full-width.
-3. **Fit the three largest parts** (2, 9, 30 land at ~65–67 KB with 1-byte English): shorten some lines or split a record.
-4. **Translate the PS1-only text:** the bonus scenario (parts 34–36), music mode (part 22), and the unmatched lines in parts
-   14 and 16 (`src` = `none` in `translation/script.tsv`). Read through the merged SFC lines too.
-5. **Menus and graphics:** system strings in the EXE (149 Shift-JIS runs), the title menu buttons (pictures), name entry.
-6. **Release:** build `kmt_en.bin`, make an `.xdelta` against the original (`xdelta3 -e -s original.bin kmt_en.bin
-   kamaitachi-ps1-en.xdelta`), and write the patching steps in the fork README (Delta Patcher / xdelta UI, and DuckStation
-   with the original .cue renamed).
+On Windows use `py -3.12 -m venv .venv` and `.venv\Scripts\python`. Dump: your own, CRC32 `0ca59b07`.
 
 ## Known issues
-- 4 lines cross a record boundary (parts 23/109, 24/98, 27/94, 29/43) and are left in Japanese by the tools.
-- One PS1 line and one SFC English block don't always split at the same place; merged lines (`-`) need a read-through.
+- Staff names that are not in ButThouMust's credits are the usual reading of the kanji (list in `tools/titles.py`); corrections are welcome.
+- 4 lines cross a record boundary (23/109, 24/98, 27/94, 29/43).
+- The guide's "How to play" pages have tight line spacing (fixed rows): tails of g and y touch the next line.
+- Saves from the Japanese game are not expected to work (positions in the script differ).

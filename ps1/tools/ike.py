@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Decompress the game's "ike" blocks (magic 9D 89 69 6B 65, mode byte, 4 unknown bytes, 3-byte BE size).
+"""Decompress the game's "ike" blocks (magic 9D 89 69 6B 65, mode byte, 5 unknown bytes, u16 LE size).
 
 The decompressor is the game's own routine at 0x800356C8 in SLPS_017.94 (a leaf function:
 a0 = source, a1 = destination; flag bits come from 16-bit LE words, LSB first, 1 = literal byte).
@@ -10,7 +10,7 @@ Usage: ike.py SLPS_017.94 IN OUT     (IN = one compressed block, OUT = decompres
 """
 import struct, sys
 from unicorn import Uc, UC_ARCH_MIPS, UC_MODE_MIPS32, UC_MODE_LITTLE_ENDIAN
-from unicorn.mips_const import UC_MIPS_REG_A0, UC_MIPS_REG_A1, UC_MIPS_REG_RA, UC_MIPS_REG_SP
+from unicorn.mips_const import UC_MIPS_REG_V0, UC_MIPS_REG_A0, UC_MIPS_REG_A1, UC_MIPS_REG_RA, UC_MIPS_REG_SP
 
 MAGIC = bytes.fromhex('9d89696b65')
 FUNC = 0x800356C8
@@ -23,7 +23,7 @@ def phys(a):
 
 
 def size(blk):
-    return int.from_bytes(blk[10:13], 'big')
+    return int.from_bytes(blk[11:13], 'little')
 
 
 class Ike:
@@ -46,6 +46,7 @@ class Ike:
         mu.reg_write(UC_MIPS_REG_RA, RET)
         mu.reg_write(UC_MIPS_REG_SP, 0x801FF000)
         mu.emu_start(FUNC, RET, count=50_000_000)
+        assert mu.reg_read(UC_MIPS_REG_V0) == n, 'the routine returns the size it wrote; the header disagrees'
         return bytes(mu.mem_read(phys(DST), n))
 
 

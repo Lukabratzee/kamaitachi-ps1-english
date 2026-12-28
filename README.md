@@ -5,9 +5,9 @@ English fan translation of the Super Famicom version. **The translation is ButTh
 [`ps1/`](ps1/): tools and notes for putting that translation into the PlayStation version,
 *Sound Novel Evolution 2: Kamaitachi no Yoru Tokubetsu Hen* (SLPS-01794), and translating the parts that exist only on PS1.
 
-- **Status: work in progress, no playable PS1 patch yet.** See [`ps1/README.md`](ps1/README.md).
+- **The PS1 patch is finished:** see the [releases](https://github.com/Lukabratzee/kamaitachi-ps1-english/releases) for the download and how to apply it, and [`ps1/README.md`](ps1/README.md) for the project.
 - **Where the PS1 text is on the disc and how to replace it:** [`ps1/docs/WRITEUP.md`](ps1/docs/WRITEUP.md).
-- Everything outside `ps1/` is ButThouMust's original SFC project, unchanged. For the SFC patch, use
+- Everything outside `ps1/` and `common/` is ButThouMust's original SFC project, unchanged. For the SFC patch, use
   [their releases](https://github.com/ButThouMust/kamaitachi-sfc-english/releases).
 - Licence: GPL-3.0, the same as the original.
 

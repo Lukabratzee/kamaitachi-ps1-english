@@ -1,0 +1,122 @@
+0000	{c4}{n1}{c0}||A university student from|Tokyo. 172 cm, 60 kg,|average build. Met {n2} at|university, but they are|not really a couple yet.
+0090	{c4}{n2}{c0}||Goes to the same|university as {n1}, and is|the same age. 165 cm tall,|with long straight hair and|a great figure. Good at|sports, and quick-witted.|Mr. Kobayashi is her uncle.
+0170	{c4}Jirou Kobayashi{c0}||The owner of the ski lodge|The Spur. Quit his office|job a few years ago to run|it. About 45, on the thin|side. A good cook, who|makes nearly all of the|meals.
+0250	{c4}Kyouko Kobayashi{c0}||The owner's wife.|Friendly, and always|looking after people.|Small, but she is the one|who keeps her husband|going. Not good at cooking.
+02f0	{c4}Toshio Kubota{c0}||Works part-time at The|Spur. Calls himself a|sixth-year student. 184 cm|tall and built like an|athlete. Loves skiing, and|dresses for it.
+0398	{c4}Midori Shinozaki{c0}||Works part-time at The|Spur, and lives in. In her|twenties, average build.|Has a round face, and a|ponytail.
+0430	{c4}Keiko Kitano{c0}||One of the three office|girls. A little overweight,|in a cute, chubby way.|Seems more interested in|the food than the skiing.
+04cc	{c4}Kanako Watase{c0}||A thin woman with long|hair. Pretty, but seems a|bit frivolous. Her clothes|are flashy, too.
+0558	{c4}Aki Kawamura{c0}||One of the three office|girls, with a boyish look.|She is 18, like the other|two, but her clothes make|her seem younger.
+0600	{c4}Seiichi Kayama{c0}||A company president from|Osaka. Mr. Kobayashi|owes him a lot from his|working days. Thin on top,|with a big belly that sticks|out.
+069c	{c4}Haruko Kayama{c0}||Seiichi Kayama's wife. A|Japanese beauty with an|oval face. Tall and|refined, the opposite of|her husband. Says little,|and doesn't stand out.
+0738	{c4}Ichirou Tanaka{c0}||Age and occupation|unknown. Wears a coat|over a dark suit, and|sunglasses. Looks|completely out of place at|a ski resort.
+07ec	{c4}Yousuke Mikimoto{c0}||A freelance photographer|who specializes in|landscapes. 185 cm tall,|with a solid build. With his|bushy beard, he looks|every inch the mountain|man.
+08a4	Characters
+08b4	Staff of The Spur
+08c8	Other guests
+08d8	Backх
+08e4	How to play
+08f4	The story takes place at a ski lodge|deep in the mountains.
+092c	You are the main character. You have|come here with your girlfriend to ski.
+097c	Then, terrible murders begin...
+099c	Can you solve the case, and leave|the lodge alive...?
+09e4	As the story goes on, you will come|to choices.
+0a18	The story changes in many ways,|depending on which one you pick.
+0a6c	Choose well, and you will be asked to|enter the name of the killer.
+0ab0	Enter the name of the person you think|is the murderer.
+0ae8	Whether it ends in tragedy or happily|depends on your powers of deduction.
+0b38	If you reach a tragic ending, or want|to change one of your choices, use the|scene map to start again from any|place you like.
+0bcc	While reading, you can open the|scene map at any time with ф.
+0c18	This game has a multi-scenario|system, with many different stories|(and endings) for you to find.
+0c84	What kind of story comes after you|have named the killer? Find out!
+0cdc	Now, please enjoy the world of the|sound novel “Kamaitachi no Yoru”.
+0d2c	List of endings
+0d5c	The memory card was removed.|The book was not deleted.
+0d94	The memory card was removed.|The book was not copied.
+0dd0	Select a memory card.
+0df4	Memory card 1
+0e08	Memory card 2
+0e1c	Checking the memory card.
+0e44	Do not remove
+0e58	the memory card.
+0e74	Loading the game data.
+0e94	Don't remove the memory card.
+0ec0	{ss}{s8}This book will be deleted.|{ss}{ss}{ss}{s8}Is that all right?
+0f08	Deleting the game data.
+0f28	Deleted.
+0f40	{ss}{s8}This book already has game data.|{ss}{ss}Do you want to overwrite it?
+0f8c	Copying the book.
+0fac	Copied.
+0fc4	Copy to middle
+0fd4	Copy to right
+0fe4	Copy to left
+0ff4	Read
+1000	Delete book
+1010	Copy book
+1020	Checking...
+1034	STEREO
+1044	Mono
+1050	Stereo
+105c	Guide
+1068	Options
+1074	Controls
+108c	Vibration{s8}ON
+10a0	Vibration{s8}OFF
+10c8	Start
+10d4	Guide
+10e4	Trailer
+10f8	“Kamaitachi no Yoru”
+1110	has many stories. After one ends,
+1138	there are new ones to discover.
+1164	Before you enjoy them,
+1180	please save your game data.
+11a4	Save
+11b0	Don't save
+11c0	Give up on the culprit,
+11d8	and enjoy another story?
+11f4	Your progress from this
+1208	session will not be saved.
+122c	Is that all right?
+1240	Your deductions solved the case!
+1264	Congratulations.
+127c	There is still much more to enjoy
+12a8	in this world.
+12b8	Quit
+12c4	Did you make the right choice then?
+12ec	Was that really the right decision?
+1310	Continue from any scene you like.
+133c	{ss}{ss}You cannot go back through|the text in “{n2}, Detective”.
+1520	Is that all right? (у:х)
+1568	Press any button
+1580	The memory card cannot be read.|{ss}{ss}Do you want to format it?
+15cc	{s8}The memory card in slot 1 is not|formatted. Do you want to format it?
+1620	{s8}The memory card in slot 2 is not|formatted. Do you want to format it?
+1674	Formatting...
+1684	The memory card was removed.|It was not formatted.
+16bc	Formatted.
+16d4	Checking...
+16e4	You cannot save unless you|format the card.
+1714	Check again
+172c	Just start playing
+1744	The memory card
+1758	has too few free blocks.
+1778	Game data for this game needs
+179c	one free block for
+17b8	every book you save.
+17d8	The memory card was removed.
+17f8	There is no memory card.
+181c	There are not enough free blocks|for a copy.|The book was not copied.
+1864	Saving...
+1874	This book is damaged.|It cannot be used.
+18cc	Saved.
+1fb4	Your name
+1fc4	Her name
+1fd0	The killer
+2424	Mr. Kayama
+2430	Midori or other
+2440	Another character
+2454	Not a character
+2464	Another character
+2478	One of the girls
+248c	A dead person
+18e4	  and  
